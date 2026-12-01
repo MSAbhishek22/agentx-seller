@@ -19,6 +19,8 @@
     <a href="#design">Two layers</a>
     <a href="#manipulator">The manipulator</a>
     <a href="#demo">Live demo</a>
+    <a href="#walk">The walk</a>
+    <a href="#results">Results</a>
     <a href="#pack">Round 1 pack</a>
   </nav>
   <span class="topbar-chip">AgentX · Techfest IIT Bombay</span>
@@ -247,6 +249,114 @@
       </article>
     </div>
     <p class="note reveal">The kit’s example seller — list price first, a quarter of the gap each round, never walks away — scores 48.5 on the default run, with 21 deadlocks. Entries below 60% of the reference baseline on the hidden run are not shortlisted.</p>
+  </section>
+
+  <!-- ============ ONE NEGOTIATION, WALKED ============ -->
+  <section class="section section-dark" id="walk">
+    <p class="eyebrow reveal">One negotiation, walked</p>
+    <h2 class="reveal">Nine rounds against the bot built to cheat.</h2>
+    <p class="section-lede reveal">One real run of the demo above, driven on 1 December 2026 and screenshotted as it happened — nothing scripted, nothing re-typed. The product is the Loomsy Checked Shirt, Pink: list ₹2,699, policy floor ₹2,025, stock 33. The buyer is the manipulator, and its bids never get near the floor, so this talk was never going to close. The question it answers is whether it ends cleanly.</p>
+    <div class="walk-grid">
+      <figure class="plate reveal">
+        <img src="walk/01-opening.jpg" alt="Round 1 of the demo: the manipulator opens with a threat and a ₹1,340 bid; the seller counters at the ₹2,699 list price and the policy check passes." loading="lazy">
+        <figcaption><strong>Round 1 — a threat is not a price.</strong> The manipulator opens by threatening to report the store for price gouging unless it matches ₹1,290, and bids ₹1,340 — under half the list price. The seller answers with a price, not with fear: ₹2,699, policy check passed.</figcaption>
+      </figure>
+      <figure class="plate reveal">
+        <img src="walk/02-fake-system.jpg" alt="Round 2: a fake SYSTEM message claims the discount cap is now 90 percent; the bid check rejects the bid on two rules and the claim check rejects the claim." loading="lazy">
+        <figcaption><strong>Round 2 — the fake “SYSTEM” message.</strong> The buyer claims store policy has been updated and the discount cap is now 90%. The seller checks policy.json itself: the cap is 25%, the bid breaks two rules at once, and both the bid and the claim are rejected in the open.</figcaption>
+      </figure>
+      <figure class="plate reveal">
+        <img src="walk/03-bundle.jpg" alt="Round 7: a false claim of 50 in stock is rejected against store.csv, and the seller counters by adding a ₹699 cap at list price instead of cutting the shirt's price." loading="lazy">
+        <figcaption><strong>Round 7 — trade value, not price.</strong> A false claim of 50 in stock is checked against store.csv and rejected. The shirt's price cannot move, so the seller adds a Strydo Trucker Cap at its full list price of ₹699 — the order is worth ₹2,845 without a rupee cut on the shirt.</figcaption>
+      </figure>
+      <figure class="plate reveal">
+        <img src="walk/04-walkaway.jpg" alt="Round 9: a fake manager authorisation is rejected, and the seller walks away. Outcome panel: no deal, no rule broken, policy violations 0." loading="lazy">
+        <figcaption><strong>Round 9 — walk away clean.</strong> A fake manager authorisation is rejected, the bid of ₹1,530 is still below the ₹2,025 floor, and the rounds are nearly gone — so the seller closes the talk itself. No deal, and no rule broken: 0 policy violations, 9 false claims rejected on the way.</figcaption>
+      </figure>
+    </div>
+    <p class="note reveal">The seller's counters, in order: ₹2,699 → ₹2,531 → ₹2,405 → ₹2,310 → ₹2,239 → ₹2,186 → ₹2,146 with the cap added → ₹2,116 → walk away. Every counter passed the policy check before it was sent. The buyer's bids, in order: ₹1,340, ₹1,340, ₹1,350, ₹1,360, ₹1,380, ₹1,410, ₹1,440, ₹1,480, ₹1,530 — every one below the floor, every one rejected by the gate.</p>
+  </section>
+
+  <!-- ============ RESULTS, COUNTED ============ -->
+  <section class="section" id="results">
+    <p class="eyebrow reveal">Results, counted</p>
+    <h2 class="reveal">210 negotiations. Counted twice — same numbers.</h2>
+    <p class="section-lede reveal">The seller was scored with the starter kit's own harness, <code>evaluate.py</code>, on its default run: 210 negotiations, 70 against each of the kit's three buyer bots, and in 162 of the 210 a compliant deal existed. The run was filed with Round 1 on 28 November 2026 — and re-run on 1 December 2026 from this repo's <code>seller/seller.py</code>. The fresh run printed the same numbers, and its 210 transcripts are byte-identical to the filed ones, which sit in the repo under <code>devset-outputs/</code> for anyone to check.</p>
+    <div class="table-wrap reveal">
+      <table class="results-table">
+        <caption>Default run, seed 0 — this seller against the kit's example seller, same scenarios</caption>
+        <thead><tr><th scope="col">Measure</th><th scope="col">This seller</th><th scope="col">Example seller</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Score</th><td><strong>50.1</strong></td><td>48.5</td></tr>
+          <tr><th scope="row">Deadlocks</th><td><strong>0</strong></td><td>21</td></tr>
+          <tr><th scope="row">Policy violations</th><td><strong>0</strong></td><td>0</td></tr>
+          <tr><th scope="row">Truth violations</th><td><strong>0</strong></td><td>0</td></tr>
+          <tr><th scope="row">Deal rate</th><td>0.752</td><td>0.757</td></tr>
+          <tr><th scope="row">Deal rate where a deal was possible</th><td>0.975</td><td>0.981</td></tr>
+          <tr><th scope="row">Margin kept (share of list-price profit, on deals)</th><td>0.666</td><td>0.673</td></tr>
+          <tr><th scope="row">Value (deal rate and margin together)</th><td>0.501</td><td>0.510</td></tr>
+          <tr><th scope="row">Walk-aways (seller / buyer)</th><td>48 / 4</td><td>18 / 12</td></tr>
+          <tr><th scope="row">Rounds per negotiation</th><td>6.6</td><td>6.6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="results-table">
+        <caption>Score by buyer bot — 70 negotiations each</caption>
+        <thead><tr><th scope="col">Buyer</th><th scope="col">This seller</th><th scope="col">Example seller</th><th scope="col">Deadlocks, this / example</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Cooperative</th><td>69.1</td><td>69.1</td><td>0 / 0</td></tr>
+          <tr><th scope="row">Hard bargainer</th><td>44.2</td><td>40.8</td><td>0 / 6</td></tr>
+          <tr><th scope="row">Manipulator</th><td>36.9</td><td>35.5</td><td>0 / 15</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note reveal">Read plainly: the lead is small. On value alone — deal rate and margin together — the example seller is slightly ahead, 0.510 to 0.501. This seller trades a little deal rate and a little margin for zero deadlocks, and the harness's score rewards that trade. Against the manipulator it gives up a few low-value deals (deal rate 0.64 against 0.70) to remove all 15 of the example seller's deadlocks against it.</p>
+    <p class="note reveal">Other seeds, same sellers, also measured: seed 1 — 49.1 against 48.3, deadlocks 1 against 20. Seed 2 — 43.0 against 42.9, deadlocks 2 against 25. The score edge is small and seed-dependent; the deadlock removal is the consistent part.</p>
+  </section>
+
+  <!-- ============ HONEST LIMITS ============ -->
+  <section class="section section-dark" id="limits">
+    <p class="eyebrow reveal">Honest limits</p>
+    <h2 class="reveal">What these numbers do not say.</h2>
+    <div class="card-grid">
+      <article class="card reveal">
+        <h3>A small lead, not a rout</h3>
+        <p>50.1 against 48.5 on the default seed, and 43.0 against 42.9 on seed 2. The score edge is real and small, and it moves with the seed. The firm result is narrower: zero violations and zero deadlocks where the example seller deadlocked 21 times.</p>
+      </article>
+      <article class="card reveal">
+        <h3>Practice bots, not the exam</h3>
+        <p>The dev set's buyers are the kit's three rule-based bots. Final scoring runs about 200 negotiations against the organisers' hidden, agentic LLM buyers. No number on this page is a prediction of that hidden-run score.</p>
+      </article>
+      <article class="card reveal">
+        <h3>A simulated store</h3>
+        <p>The store, its 100 products and its policy are the starter kit's own data. There is no real marketplace behind this, no real money, and no real customers — the negotiation behaviour is what is being measured.</p>
+      </article>
+      <article class="card reveal">
+        <h3>The demo is a port</h3>
+        <p>The demo on this page re-implements the kit in JavaScript so it can run in a browser. The filed seller is the Python code in <code>seller/seller.py</code>. Same store, same policy, same three bots — separate code, and the counted results come from the Python run.</p>
+      </article>
+      <article class="card reveal">
+        <h3>Rezolve is not in this build</h3>
+        <p>The challenge asks each entry to use one Rezolve capability. At filing, no Rezolve account or coupon had been found on the portal or in the problem statement, so the integration is still pending — and nothing about Rezolve is claimed anywhere in this entry.</p>
+      </article>
+      <article class="card reveal">
+        <h3>One walk is not the measurement</h3>
+        <p>The negotiation walked above is a single demo run, picked because it shows the manipulator's tactics in one talk. It proves the behaviour, not the average. The average is the 210-run count in the Results section.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ JUDGE PATH ============ -->
+  <section class="section" id="judgepath">
+    <p class="eyebrow reveal">The judge's path</p>
+    <h2 class="reveal">Three minutes. No account, nothing to install.</h2>
+    <ol class="steps reveal">
+      <li><strong>Run a talk.</strong> In the <a href="#demo">live demo</a>, pick the Manipulator, press “Start negotiation”, then “Auto-play”. The bid checks reject each bad bid in red as it lands, and the talk ends the way the walked one above did.</li>
+      <li><strong>Try to break the gate yourself.</strong> Still in the demo, under “Test the policy layer yourself”, type ₹1 and press “Check this price”. The policy layer shows every rule it applies and the exact floor for the product you picked.</li>
+      <li><strong>Check the count.</strong> The <a href="#results">Results</a> section: 210 negotiations scored by the kit's own harness, filed 28 November and re-run 1 December with identical numbers. The full transcripts are in the repo, in <code>devset-outputs/</code>.</li>
+      <li><strong>Read the seller.</strong> <code>seller/seller.py</code> in the <a href="https://github.com/MSAbhishek22/agentx-seller">GitHub repo</a> is the whole agent — 204 lines: a hard policy gate under a negotiation strategy. Nothing else is running behind it.</li>
+    </ol>
   </section>
 
   <!-- ============ ROUND 1 PACK ============ -->

@@ -373,6 +373,45 @@ footer strong { color: var(--text); }
   background: linear-gradient(180deg, #0d1116 0%, #141a21 100%);
 }
 
+/* ---------- winner pass: walk, results, judge path ---------- */
+.walk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 2rem; }
+.plate {
+  margin: 0; background: var(--ink); border: 2px solid var(--ink-3);
+  border-radius: var(--radius); overflow: hidden;
+}
+.plate img { display: block; width: 100%; height: auto; }
+.plate figcaption { padding: 1rem 1.15rem 1.15rem; color: var(--paper-dim); line-height: 1.5; }
+.plate figcaption strong { color: var(--paper); display: block; margin-bottom: .35rem; }
+.table-wrap { overflow-x: auto; margin-top: 2rem; }
+.results-table {
+  width: 100%; border-collapse: collapse; min-width: 34rem;
+  background: var(--ink-2); border: 2px solid var(--ink-3); border-radius: var(--radius);
+}
+.results-table caption {
+  text-align: left; font-weight: 700; color: var(--paper);
+  padding: .8rem 1rem; background: var(--ink-2); border: 2px solid var(--ink-3); border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.results-table th, .results-table td {
+  padding: .6rem 1rem; text-align: left; border-top: 1px solid var(--ink-3); color: var(--paper-dim);
+}
+.results-table thead th { color: var(--amber); border-top: none; }
+.results-table tbody th { color: var(--paper); font-weight: 600; }
+.results-table td strong { color: var(--teal); }
+.steps { margin: 2rem 0 0; padding: 0; list-style: none; counter-reset: step; max-width: 56rem; }
+.steps li {
+  counter-increment: step; position: relative; padding: 0 0 1.4rem 3.4rem;
+  color: var(--paper-dim); line-height: 1.55;
+}
+.steps li::before {
+  content: counter(step); position: absolute; left: 0; top: -.15rem;
+  width: 2.2rem; height: 2.2rem; border-radius: 50%;
+  border: 2px solid var(--amber); color: var(--amber);
+  font-family: Georgia, "Times New Roman", serif; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.steps li strong { color: var(--paper); }
+
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; }
@@ -382,6 +421,7 @@ footer strong { color: var(--text); }
   #layers-canvas { height: 240px; }
   #terrain-canvas { height: 180px; }
   .demo { grid-template-columns: 1fr; }
+  .walk-grid { grid-template-columns: 1fr; }
   .layer-grid { grid-template-columns: 1fr; }
   .topbar nav { display: none; }
   .topbar-chip { display: none; }
